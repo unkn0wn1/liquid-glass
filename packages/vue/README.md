@@ -11,8 +11,7 @@ The repository README has the same install, a Nuxt section, and an example for e
 ## Used in
 
 - [Skewstone](https://skewstone.com) — an AI-first CMS that uses this Vue port
-
-A public glass demo link is coming shortly.
+- [The Skewstone showcase](https://showcase.skewstone.com) — a live demo of the glass
 
 ## Install
 

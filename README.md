@@ -9,8 +9,7 @@ This is an unofficial port and is not endorsed by the upstream author. Please re
 ## Used in
 
 - [Skewstone](https://skewstone.com) — an AI-first CMS that uses this Vue port
-
-A public glass demo link is coming shortly.
+- [The Skewstone showcase](https://showcase.skewstone.com) — a live demo of the glass
 
 ## Install
 
