@@ -2,9 +2,17 @@
 
 A Nuxt module for the Vue 3 port of [Liquid Glass UI](https://github.com/bilalgursen/liquid-glass) by [Bilal Abdullah Gürşen](https://github.com/bilalgursen). His docs: [https://liquidglass.onemorethink.dev/docs](https://liquidglass.onemorethink.dev/docs).
 
-The engine and shaders are his, used byte-for-byte. This is an unofficial port. MIT, original copyright kept.
+The engine and shaders are his, used byte-for-byte. This is an unofficial port and is not endorsed by the upstream author. MIT licensed, with his copyright kept (see [LICENSE](./LICENSE)). Please report issues with the Vue port [here](https://github.com/unkn0wn1/liquid-glass/issues), not on his repository.
 
-Nothing is on npm yet. Build the monorepo (`npm ci && npm run build` in `packages/`) and install this package from the clone or from a packed tarball, together with `@unkn0wn1/liquid-glass-vue`. See the [repository README](https://github.com/unkn0wn1/liquid-glass) for the full install.
+## Install
+
+```sh
+npm install @unkn0wn1/liquid-glass-nuxt @unkn0wn1/liquid-glass-vue
+```
+
+Nuxt 4 and Vue 3.5 or newer are peer dependencies, and so is `@unkn0wn1/liquid-glass-vue`, so your app owns a single copy of it. See the [repository README](https://github.com/unkn0wn1/liquid-glass) for every component.
+
+## Use
 
 ```ts
 // nuxt.config.ts

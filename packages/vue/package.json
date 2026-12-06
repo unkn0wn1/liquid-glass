@@ -3,10 +3,31 @@
   "version": "0.1.0",
   "description": "Vue 3 port of Liquid Glass UI (bilalgursen/liquid-glass): glass buttons, switches and sliders drawn by the original WebGL2 engine, byte-for-byte.",
   "license": "MIT",
+  "author": "Spencer Hardy (https://github.com/unkn0wn1)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/unkn0wn1/liquid-glass.git",
+    "directory": "packages/vue"
+  },
+  "homepage": "https://github.com/unkn0wn1/liquid-glass/tree/main/packages/vue#readme",
+  "bugs": {
+    "url": "https://github.com/unkn0wn1/liquid-glass/issues"
+  },
+  "keywords": [
+    "vue",
+    "vue3",
+    "liquid-glass",
+    "glass",
+    "webgl",
+    "webgl2",
+    "ui",
+    "components",
+    "glassmorphism",
+    "apple"
+  ],
   "type": "module",
-  "private": true,
   "sideEffects": [
-    "*.css"
+    "**/*.css"
   ],
   "main": "./dist/index.js",
   "module": "./dist/index.js",
@@ -14,9 +35,11 @@
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
     },
-    "./style.css": "./dist/style.css"
+    "./style.css": "./dist/style.css",
+    "./package.json": "./package.json"
   },
   "files": [
     "dist",
@@ -27,7 +50,7 @@
     "generate": "node scripts/generate-layer-core.mjs",
     "typecheck": "node scripts/generate-layer-core.mjs --check && vue-tsc --noEmit -p tsconfig.json",
     "test": "vitest run",
-    "build": "vite build && vue-tsc -p tsconfig.build.json && node scripts/build-css.mjs"
+    "build": "vite build && vue-tsc -p tsconfig.build.json && node scripts/fix-dts.mjs && node scripts/build-css.mjs"
   },
   "peerDependencies": {
     "vue": "^3.5.0"
@@ -43,5 +66,11 @@
     "vitest": "^5.1.2",
     "vue": "^3.5.47",
     "vue-tsc": "^3.4.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

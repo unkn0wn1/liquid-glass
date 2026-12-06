@@ -1,5 +1,6 @@
 # Checks the Vue port: engine files still byte-for-byte upstream, generated GlassLayer core fresh,
-# typecheck, unit + SSR/hydration tests, package builds, a Nuxt SSR smoke test, and a headless Chrome check of the new components.
+# typecheck, unit + SSR/hydration tests, package builds, a Nuxt SSR smoke test, a headless Chrome check of the new components,
+# and a publish-readiness check: `npm pack --dry-run` of both packages must hold everything package.json points at.
 name: Vue port CI
 on:
   pull_request:
@@ -29,3 +30,6 @@ jobs:
       - run: npm run ci
         env:
           CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
+      # Already part of `npm run ci`; run again here so the tarball contents show up in their own log section.
+      - name: Pack dry run (vue and nuxt)
+        run: npm pack --dry-run -w @unkn0wn1/liquid-glass-vue -w @unkn0wn1/liquid-glass-nuxt
