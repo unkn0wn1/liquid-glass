@@ -3,29 +3,67 @@
   "version": "0.1.0",
   "description": "Nuxt module for @unkn0wn1/liquid-glass-vue: registers the glass components (SSR-safe, glass drawn client-side only) and their CSS.",
   "license": "MIT",
+  "author": "Spencer Hardy (https://github.com/unkn0wn1)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/unkn0wn1/liquid-glass.git",
+    "directory": "packages/nuxt"
+  },
+  "homepage": "https://github.com/unkn0wn1/liquid-glass/tree/main/packages/nuxt#readme",
+  "bugs": {
+    "url": "https://github.com/unkn0wn1/liquid-glass/issues"
+  },
+  "keywords": [
+    "nuxt",
+    "nuxt-module",
+    "nuxt4",
+    "vue",
+    "liquid-glass",
+    "glass",
+    "webgl",
+    "ui",
+    "components"
+  ],
   "type": "module",
-  "private": true,
   "main": "./dist/module.js",
   "types": "./dist/module.d.ts",
   "exports": {
     ".": {
       "types": "./dist/module.d.ts",
-      "import": "./dist/module.js"
-    }
+      "import": "./dist/module.js",
+      "default": "./dist/module.js"
+    },
+    "./package.json": "./package.json"
   },
   "files": [
-    "dist"
+    "dist",
+    "LICENSE",
+    "README.md"
   ],
+  "sideEffects": false,
   "scripts": {
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "build": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@unkn0wn1/liquid-glass-vue": "0.1.0",
     "@nuxt/kit": "^4.7.1"
+  },
+  "peerDependencies": {
+    "@unkn0wn1/liquid-glass-vue": "^0.1.0",
+    "nuxt": "^4.0.0",
+    "vue": "^3.5.0"
   },
   "devDependencies": {
     "@nuxt/schema": "^4.7.1",
-    "typescript": "~5.9"
+    "@unkn0wn1/liquid-glass-vue": "0.1.0",
+    "nuxt": "^4.7.1",
+    "typescript": "~5.9",
+    "vue": "^3.5.47"
+  },
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

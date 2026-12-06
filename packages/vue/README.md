@@ -15,6 +15,21 @@ The repository README has the same install, a Nuxt section, and an example for e
 
 ## Install
 
+```sh
+npm install @unkn0wn1/liquid-glass-vue vue
+```
+
+Vue 3.5 or newer is a peer dependency. The package ships its own stylesheet, so the consuming app does not need Tailwind. It is ESM only, with TypeScript types included. For Nuxt, add [`@unkn0wn1/liquid-glass-nuxt`](https://www.npmjs.com/package/@unkn0wn1/liquid-glass-nuxt) as well.
+
+To try the latest source instead, see [Development](#development).
+
+## Used in
+
+- [Skewstone](https://skewstone.com) — an AI-first CMS that uses this Vue port
+- [The Skewstone showcase](https://showcase.skewstone.com) — a live demo of the glass
+
+## Install
+
 Nothing is on npm yet. Until it is, install from a clone or from a packed tarball.
 
 ```sh

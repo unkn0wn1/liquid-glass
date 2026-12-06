@@ -21,7 +21,7 @@ export const components = ['GlassButton', 'GlassActionButton', 'GlassButtonGroup
 const PKG = '@unkn0wn1/liquid-glass-vue'
 
 export default defineNuxtModule<ModuleOptions>({
-  meta: { name: '@unkn0wn1/liquid-glass-nuxt', configKey: 'liquidGlass', compatibility: { nuxt: '>=3.0.0' } },
+  meta: { name: '@unkn0wn1/liquid-glass-nuxt', configKey: 'liquidGlass', compatibility: { nuxt: '>=4.0.0' } },
   defaults: { css: true, prefix: '' },
   setup(options, nuxt) {
     if (options.css) nuxt.options.css.push(`${PKG}/style.css`)

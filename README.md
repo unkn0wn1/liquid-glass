@@ -13,38 +13,15 @@ This is an unofficial port and is not endorsed by the upstream author. Please re
 
 ## Install
 
-Nothing is on npm yet. Until it is, install from a clone or from a packed tarball.
-
-From git:
-
 ```sh
-git clone https://github.com/unkn0wn1/liquid-glass.git
-cd liquid-glass/packages
-npm ci
-npm run build
+npm install @unkn0wn1/liquid-glass-vue vue
+# Nuxt:
+npm install @unkn0wn1/liquid-glass-nuxt @unkn0wn1/liquid-glass-vue
 ```
 
-Then, in your app:
+To try the latest source instead, build from a clone: `git clone https://github.com/unkn0wn1/liquid-glass.git`, then `cd liquid-glass/packages && npm ci && npm run build`, and `npm install` the `packages/vue` (and `packages/nuxt`) folders into your app.
 
-```sh
-npm install /path/to/liquid-glass/packages/vue
-# Nuxt, also:
-npm install /path/to/liquid-glass/packages/nuxt
-```
-
-Or pack tarballs and vendor those:
-
-```sh
-# in liquid-glass/packages, after the build
-npm pack -w @unkn0wn1/liquid-glass-vue -w @unkn0wn1/liquid-glass-nuxt
-
-# in your app
-npm install ./unkn0wn1-liquid-glass-vue-0.1.0.tgz
-# Nuxt, also:
-npm install ./unkn0wn1-liquid-glass-nuxt-0.1.0.tgz
-```
-
-Peer dependency: Vue 3. The package ships its own stylesheet (`@unkn0wn1/liquid-glass-vue/style.css`); you do not need Tailwind in the consuming app.
+Peer dependency: Vue 3.5 or newer (Nuxt 4 for the module). The package ships its own stylesheet (`@unkn0wn1/liquid-glass-vue/style.css`); you do not need Tailwind in the consuming app.
 
 ## Basic usage
 
