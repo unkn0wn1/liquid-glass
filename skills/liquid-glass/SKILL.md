@@ -3,6 +3,9 @@ name: liquid-glass
 description: Adds liquid glass UI to a React app with Liquid Glass UI (bilalgursen/liquid-glass). Copy-paste components drawn in WebGL2, one verb each, installed as the real files instead of re-implemented. Use when the user asks for liquid glass, glassmorphism with real refraction, Apple-style glass, glass buttons, cards or widgets, glass tabs, sliders, switches, toggles or checkboxes, glass selects, menus, popovers, dialogs, modals, accordions or search fields, gooey or droplet buttons, slide to confirm / slide to pay / slide to unlock, a whole screen built from glass controls, or mentions Liquid Glass UI.
 ---
 
+> **This repository is a Vue 3 port.** The Vue packages and examples are in [`packages/vue/README.md`](../../packages/vue/README.md) and the [repository README](../../README.md). The instructions below are for the original React kit in `src/` and would install Bilal's React files (`className`, `asChild`, the shadcn registry). Use them only if you are working with the React sources; for Vue, follow the Vue README.
+
+
 # Liquid Glass UI
 
 This skill installs the kit's components, picks the right one for a need and puts them together in a screen. Each component does one thing, named by a verb, and is drawn by an engine whose look depends on exact constants.

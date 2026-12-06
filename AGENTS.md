@@ -1,7 +1,9 @@
 # Liquid Glass UI — working on this repo
 
+> **Vue 3 port:** the Vue and Nuxt packages, their tests and the playground live in `packages/`. Start from the [repository README](./README.md) and [`packages/vue/README.md`](./packages/vue/README.md). Do not edit engine or shader files under `src/components/liquid-glass/`. The rest of this file describes Bilal's original React kit and docs site, which are still in `src/` so the weekly engine sync keeps working.
+
 Open-source React liquid glass kit + its bilingual (EN/TR) docs site. MIT.
-Agents that only *use* the kit in another project: read `skills/liquid-glass/SKILL.md` instead.
+Agents that only *use* the kit in another project: for Vue, follow the repository README; the skill below is for the original React kit (`skills/liquid-glass/SKILL.md`).
 
 ## Layout
 
