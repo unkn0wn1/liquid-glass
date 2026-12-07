@@ -1,11 +1,11 @@
 {
   "upstream": "https://github.com/bilalgursen/liquid-glass",
-  "upstreamCommit": "e02835cd98ed050471b017bdecff44c73a7ee37b",
+  "upstreamCommit": "6dedc5d0e7f54b04740bf250d82dab23f9f0a72e",
   "note": "Engine and shader files used byte-for-byte by the Vue port. 'wrappers' are the React files whose behaviour is ported by hand: an upstream change to one of them needs a look at its Vue port.",
   "files": [
     {
       "path": "src/components/liquid-glass/engine.ts",
-      "sha256": "0f17024d5efd29dd6ff56a2407f8338124f34e6e6fb67573a73e0ad8e58da163"
+      "sha256": "039cdf773335016243c7db7e60faf7038e555878bd8b6f34295e9a280acbd680"
     },
     {
       "path": "src/components/liquid-glass/dom-snapshot.ts",
@@ -17,7 +17,7 @@
     },
     {
       "path": "src/components/liquid-glass/glass-sweep.ts",
-      "sha256": "aa612ca0ede510e25113069b73458cd819fe8f43544b225dab15299ad8fa9a97"
+      "sha256": "863bb1c22b9f32f2a6d2ea33f63f380a98a7bfd547815960fc64948c58ddad1d"
     },
     {
       "path": "src/components/liquid-glass/glass-wave-model.ts",
