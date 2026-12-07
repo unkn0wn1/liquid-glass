@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "description": "Vue 3 port of Liquid Glass UI (bilalgursen/liquid-glass): glass buttons, switches and sliders drawn by the original WebGL2 engine, byte-for-byte.",
   "license": "MIT",
-  "author": "Spencer Hardy (https://github.com/unkn0wn1)",
+  "author": "Spencer Hardy <spence.hardy@gmail.com> (https://github.com/unkn0wn1)",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/unkn0wn1/liquid-glass.git",
