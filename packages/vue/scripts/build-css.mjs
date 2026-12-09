@@ -35,7 +35,7 @@ popup = popup.replaceAll('${LETTER.duration}', String(letter.duration))
 popup = popup.replaceAll('${LETTER.gap}', String(letter.gap))
 popup = popup.replaceAll('${LETTER.blur}', String(letter.blur))
 if (popup.includes('${')) throw new Error(`POPUP_CSS has an unresolved interpolation: ${popup.slice(popup.indexOf('${'), popup.indexOf('${') + 80)}`)
-const css = `/* @unkn0wn1/liquid-glass-vue — Liquid Glass UI by Bilal Abdullah Gürşen, MIT. */\n:root{--liquid-glass-css:1}\n${glass}\n${popup}\n${readFileSync(tmp, 'utf8')}`
+const css = `/* @techglint/liquid-glass-vue — Liquid Glass UI by Bilal Abdullah Gürşen, MIT. */\n:root{--liquid-glass-css:1}\n${glass}\n${popup}\n${readFileSync(tmp, 'utf8')}`
 writeFileSync(resolve(dist, 'style.css'), css)
 execFileSync('rm', ['-f', tmp])
 writeFileSync(resolve(dist, 'index.d.ts'), "export * from './types/packages/vue/src/index'\nexport { default } from './types/packages/vue/src/index'\n")

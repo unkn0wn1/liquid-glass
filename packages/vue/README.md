@@ -16,10 +16,10 @@ The repository README has the same install, a Nuxt section, and an example for e
 ## Install
 
 ```sh
-npm install @unkn0wn1/liquid-glass-vue vue
+npm install @techglint/liquid-glass-vue vue
 ```
 
-Vue 3.5 or newer is a peer dependency. The package ships its own stylesheet, so the consuming app does not need Tailwind. It is ESM only, with TypeScript types included. For Nuxt, add [`@unkn0wn1/liquid-glass-nuxt`](https://www.npmjs.com/package/@unkn0wn1/liquid-glass-nuxt) as well.
+Vue 3.5 or newer is a peer dependency. The package ships its own stylesheet, so the consuming app does not need Tailwind. It is ESM only, with TypeScript types included. For Nuxt, add [`@techglint/liquid-glass-nuxt`](https://www.npmjs.com/package/@techglint/liquid-glass-nuxt) as well.
 
 To try the latest source instead, see [Development](#development).
 
@@ -42,18 +42,18 @@ npm run build
 npm install /path/to/liquid-glass/packages/vue
 ```
 
-Or pack a tarball after the build (`npm pack -w @unkn0wn1/liquid-glass-vue` in `packages/`) and install that file:
+Or pack a tarball after the build (`npm pack -w @techglint/liquid-glass-vue` in `packages/`) and install that file:
 
 ```sh
-npm install ./unkn0wn1-liquid-glass-vue-0.1.0.tgz
+npm install ./techglint-liquid-glass-vue-0.1.0.tgz
 ```
 
 ## Use
 
 ```ts
 import { createApp } from 'vue'
-import LiquidGlass from '@unkn0wn1/liquid-glass-vue'
-import '@unkn0wn1/liquid-glass-vue/style.css'
+import LiquidGlass from '@techglint/liquid-glass-vue'
+import '@techglint/liquid-glass-vue/style.css'
 
 createApp(App).use(LiquidGlass).mount('#app') // or import components one by one
 ```
@@ -131,7 +131,7 @@ createApp(App).use(LiquidGlass).mount('#app') // or import components one by one
 ```
 
 ```ts
-import { sweepPage, sweepFrom } from '@unkn0wn1/liquid-glass-vue'
+import { sweepPage, sweepFrom } from '@techglint/liquid-glass-vue'
 if (!sweepPage({ ...sweepFrom(button), work, change })) void change()
 ```
 
@@ -166,7 +166,7 @@ Dark mode follows `data-theme="dark"` (as upstream) or `class="dark"` on an ance
 ```ts
 // nuxt.config.ts
 export default defineNuxtConfig({
-  modules: ['@unkn0wn1/liquid-glass-nuxt'],
+  modules: ['@techglint/liquid-glass-nuxt'],
   liquidGlass: {
     css: true,   // default. Set false if you compile the utility classes with your own Tailwind.
     prefix: '',  // default none. `prefix: 'Ui'` registers <UiGlassButton>, and so on.
@@ -174,7 +174,7 @@ export default defineNuxtConfig({
 })
 ```
 
-One line is enough: `modules: ['@unkn0wn1/liquid-glass-nuxt']`. The module auto-imports the components and, with `css: true`, adds the stylesheet so a server-rendered page already has the plain CSS fallback look.
+One line is enough: `modules: ['@techglint/liquid-glass-nuxt']`. The module auto-imports the components and, with `css: true`, adds the stylesheet so a server-rendered page already has the plain CSS fallback look.
 
 The glass itself runs only on the client. Each component renders its markup and an empty, hidden `<canvas>` on the server; the WebGL2 engine starts in `onMounted`. The server HTML and the first client render match, so there are no hydration errors. Once the first glass frame is drawn the host gets `data-glass-ready` and the fallback steps aside. Without WebGL2, the CSS look stays.
 

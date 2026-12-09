@@ -32,4 +32,4 @@ jobs:
           CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
       # Already part of `npm run ci`; run again here so the tarball contents show up in their own log section.
       - name: Pack dry run (vue and nuxt)
-        run: npm pack --dry-run -w @unkn0wn1/liquid-glass-vue -w @unkn0wn1/liquid-glass-nuxt
+        run: npm pack --dry-run -w @techglint/liquid-glass-vue -w @techglint/liquid-glass-nuxt
