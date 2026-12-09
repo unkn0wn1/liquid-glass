@@ -1,6 +1,6 @@
-// Nuxt module for @unkn0wn1/liquid-glass-vue. One line in nuxt.config:
+// Nuxt module for @techglint/liquid-glass-vue. One line in nuxt.config:
 //
-//   modules: ['@unkn0wn1/liquid-glass-nuxt']
+//   modules: ['@techglint/liquid-glass-nuxt']
 //
 // Registers the glass components for auto-import and adds their stylesheet (the components'
 // utility classes + the glass CSS), so server-rendered pages show the plain CSS fallback look.
@@ -18,10 +18,10 @@ export interface ModuleOptions {
 
 export const components = ['GlassButton', 'GlassActionButton', 'GlassButtonGroup', 'GlassButtonGroupItem', 'GlassButtonGroupSeparator', 'GlassButtonGroupText', 'GlassCard', 'GlassBadge', 'GlassTabs', 'GlassLens', 'GlassLayer', 'GlassSwap', 'GlassReveal', 'GlassSwitch', 'GlassRangeSlider', 'GlassCheckbox', 'GlassIcon', 'GlassPopupAnchor', 'GlassPopupSurface', 'GlassPopupText', 'GlassPopover', 'GlassPopoverTrigger', 'GlassPopoverContent', 'GlassPopoverTitle', 'GlassPopoverDescription', 'GlassPopoverClose', 'GlassMenu', 'GlassMenuTrigger', 'GlassMenuContent', 'GlassMenuItem', 'GlassMenuCheckboxItem', 'GlassMenuRadioGroup', 'GlassMenuRadioItem', 'GlassMenuGroup', 'GlassMenuLabel', 'GlassMenuShortcut', 'GlassMenuSeparator', 'GlassMenuSub', 'GlassMenuSubTrigger', 'GlassMenuSubContent', 'GlassDropdownMenu', 'GlassDropdownMenuTrigger', 'GlassDropdownMenuContent', 'GlassDropdownMenuItem', 'GlassDropdownMenuSeparator', 'GlassSelect', 'GlassDialog', 'GlassDialogTrigger', 'GlassDialogContent', 'GlassDialogTitle', 'GlassDialogDescription', 'GlassDialogFooter', 'GlassDialogClose', 'GlassToaster', 'GlassToast', 'GlassToastTitle', 'GlassToastDescription', 'GlassToastAction', 'GlassToastClose', 'GlassAccordion', 'GlassAccordionList', 'GlassAccordionItem', 'GlassAccordionTrigger', 'GlassAccordionContent', 'GlassAccordionPrevious', 'GlassAccordionNext', 'GlassAccordionClose', 'GlassSearch', 'GlassSlideToConfirm'] as const
 
-const PKG = '@unkn0wn1/liquid-glass-vue'
+const PKG = '@techglint/liquid-glass-vue'
 
 export default defineNuxtModule<ModuleOptions>({
-  meta: { name: '@unkn0wn1/liquid-glass-nuxt', configKey: 'liquidGlass', compatibility: { nuxt: '>=4.0.0' } },
+  meta: { name: '@techglint/liquid-glass-nuxt', configKey: 'liquidGlass', compatibility: { nuxt: '>=4.0.0' } },
   defaults: { css: true, prefix: '' },
   setup(options, nuxt) {
     if (options.css) nuxt.options.css.push(`${PKG}/style.css`)

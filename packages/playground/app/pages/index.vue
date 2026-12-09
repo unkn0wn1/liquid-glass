@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // Demo of the Vue port. Every component here is auto-imported by the Nuxt module.
-import { toast } from '@unkn0wn1/liquid-glass-vue'
+import { toast } from '@techglint/liquid-glass-vue'
 
 const notifications = ref(true)
 const volume = ref(40)

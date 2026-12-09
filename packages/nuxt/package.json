@@ -1,7 +1,7 @@
 {
-  "name": "@unkn0wn1/liquid-glass-nuxt",
+  "name": "@techglint/liquid-glass-nuxt",
   "version": "0.1.0",
-  "description": "Nuxt module for @unkn0wn1/liquid-glass-vue: registers the glass components (SSR-safe, glass drawn client-side only) and their CSS.",
+  "description": "Nuxt module for @techglint/liquid-glass-vue: registers the glass components (SSR-safe, glass drawn client-side only) and their CSS.",
   "license": "MIT",
   "author": "Spencer Hardy <spence.hardy@gmail.com> (https://github.com/unkn0wn1)",
   "repository": {
@@ -49,13 +49,13 @@
     "@nuxt/kit": "^4.7.1"
   },
   "peerDependencies": {
-    "@unkn0wn1/liquid-glass-vue": "^0.1.0",
+    "@techglint/liquid-glass-vue": "^0.1.0",
     "nuxt": "^4.0.0",
     "vue": "^3.5.0"
   },
   "devDependencies": {
     "@nuxt/schema": "^4.7.1",
-    "@unkn0wn1/liquid-glass-vue": "0.1.0",
+    "@techglint/liquid-glass-vue": "0.1.0",
     "nuxt": "^4.7.1",
     "typescript": "~5.9",
     "vue": "^3.5.47"

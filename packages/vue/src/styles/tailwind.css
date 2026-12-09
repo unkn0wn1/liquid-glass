@@ -1,5 +1,5 @@
 /* The utility classes the components use, compiled into dist/style.css so the package works
-   without Tailwind. (With Tailwind v4 you can instead add `@source "<path>/@unkn0wn1/liquid-glass-vue/dist";`
+   without Tailwind. (With Tailwind v4 you can instead add `@source "<path>/@techglint/liquid-glass-vue/dist";`
    and turn the module's `css` option off.) Dark mode follows data-theme="dark" (upstream) or
    class="dark" on an ancestor. */
 @layer theme, base, components, utilities;
