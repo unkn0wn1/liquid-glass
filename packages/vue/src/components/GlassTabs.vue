@@ -20,11 +20,13 @@ const props = withDefaults(
     /** Submits the selected value under this name with the form around it. */
     name?: string
     size?: 'sm' | 'md' | 'lg'
+    /** Side by side (default) or stacked. */
+    orientation?: 'horizontal' | 'vertical'
     /** Classes of the selected (resting) pill; its background colour is the lens colour. */
     highlightClass?: string
     disabled?: boolean
   }>(),
-  { size: 'md', highlightClass: 'bg-white dark:bg-neutral-700', disabled: false },
+  { size: 'md', orientation: 'horizontal', highlightClass: 'bg-white dark:bg-neutral-700', disabled: false },
 )
 const emit = defineEmits<{ 'update:modelValue': [value: T] }>()
 defineSlots<{ option?: (props: { option: GlassTabOption<T>; selected: boolean }) => unknown }>()
@@ -34,6 +36,12 @@ const sizes = {
   md: 'h-8 px-3.5 text-[13px] gap-1.5 [&_svg]:size-4',
   lg: 'h-10 px-4 text-sm gap-2 [&_svg]:size-4',
 }
+const stacked = {
+  sm: 'rounded-[18px]',
+  md: 'rounded-[20px]',
+  lg: 'rounded-[24px]',
+}
+const vertical = computed(() => props.orientation === 'vertical')
 
 const items = ref<HTMLButtonElement[]>([])
 const enabled = computed(() => props.options.map((o, i) => ({ o, i })).filter(({ o }) => !o.disabled && !props.disabled))
@@ -70,9 +78,11 @@ function onKeydown(e: KeyboardEvent, index: number) {
     :aria-label="ariaLabel"
     :aria-disabled="disabled ? 'true' : undefined"
     data-glass-host=""
-    class="relative isolate inline-flex items-center gap-1 rounded-full bg-black/[0.05] p-1 dark:bg-white/[0.08]"
+    :aria-orientation="orientation"
+    :data-orientation="orientation"
+    :class="['relative isolate inline-flex gap-1 bg-black/[0.05] p-1 dark:bg-white/[0.08]', vertical ? `flex-col items-stretch ${stacked[size]}` : 'items-center rounded-full']"
   >
-    <GlassLens :value="modelValue" :disabled="disabled" />
+    <GlassLens :value="modelValue" :disabled="disabled" :orientation="orientation" />
     <button
       v-for="(o, i) in options"
       :key="o.value"

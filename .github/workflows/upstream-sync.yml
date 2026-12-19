@@ -1,9 +1,12 @@
 # Weekly: looks at bilalgursen/liquid-glass for changes to the engine/shader files the Vue port
 # uses byte-for-byte (packages/vue/engine-files.json) or to the React wrappers it ports by hand.
-# When any changed, it opens a PR into this fork's main that brings upstream in (a full merge;
-# if that conflicts, just the engine files), refreshes the engine hashes, regenerates the
-# GlassLayer core and runs the port's checks, reporting the result in the PR body.
-# It never pushes to upstream and never comments there.
+# When any changed, it opens a PR into this fork's main that copies the upstream kit folder
+# (engine files and the React wrappers the generated cores and Vue ports follow), refreshes the
+# engine hashes, regenerates those cores and runs the port's checks, reporting the result in the
+# PR body. A full merge of upstream is not used: this fork's README and docs have diverged, and
+# copying only the engine files left the generated cores and Vue wrappers out of date.
+# It never pushes to upstream and never comments there. `gh pr create` is pointed at this
+# repository: on a fork the CLI would otherwise open the PR against the parent.
 name: Upstream sync (engine watch)
 on:
   schedule:
@@ -49,33 +52,46 @@ jobs:
         id: dup
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
           BR="upstream-sync/${{ steps.look.outputs.short }}"
           echo "branch=$BR" >> "$GITHUB_OUTPUT"
-          if git ls-remote --exit-code --heads origin "$BR" >/dev/null; then echo "exists=yes" >> "$GITHUB_OUTPUT"; else echo "exists=" >> "$GITHUB_OUTPUT"; fi
+          OPEN=$(gh pr list --repo "$GH_REPO" --head "$BR" --state open --json number --jq 'length')
+          if [ "$OPEN" != "0" ]; then
+            echo "An open PR already exists for $BR"
+            echo "exists=yes" >> "$GITHUB_OUTPUT"
+            echo "branch_exists=yes" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "exists=" >> "$GITHUB_OUTPUT"
+          if git ls-remote --exit-code --heads origin "$BR" >/dev/null; then
+            echo "branch_exists=yes" >> "$GITHUB_OUTPUT"
+          else
+            echo "branch_exists=" >> "$GITHUB_OUTPUT"
+          fi
       - name: Build the sync branch
-        if: steps.look.outputs.changed == 'yes' && steps.dup.outputs.exists != 'yes'
+        if: steps.look.outputs.changed == 'yes' && steps.dup.outputs.exists != 'yes' && steps.dup.outputs.branch_exists != 'yes'
         id: build
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -c "${{ steps.dup.outputs.branch }}"
           UP=${{ steps.look.outputs.up }}
-          if git merge --no-ff --no-edit -m "Merge upstream bilalgursen/liquid-glass@${UP:0:7}" "$UP"; then
-            echo "mode=merge" >> "$GITHUB_OUTPUT"
-          else
-            git merge --abort
-            ENGINE=$(node -p "require('./packages/vue/engine-files.json').files.map(f=>f.path).join(' ')")
-            git checkout "$UP" -- $ENGINE src/components/liquid-glass/glass-layer.tsx
-            git commit -m "Engine files from upstream bilalgursen/liquid-glass@${UP:0:7} (full merge conflicted)"
-            echo "mode=engine-only" >> "$GITHUB_OUTPUT"
-          fi
+          # Copy the kit folder as a whole: engine files stay byte-for-byte, and the React
+          # wrappers the Vue cores are generated from stay in step with those engine files.
+          git diff --diff-filter=D --name-only HEAD "$UP" -- src/components/liquid-glass | while read -r f; do
+            [ -n "$f" ] && git rm -f -- "$f"
+          done
+          git checkout "$UP" -- src/components/liquid-glass
+          git add -A src/components/liquid-glass
+          git commit -m "Kit files from upstream bilalgursen/liquid-glass@${UP:0:7}"
+          echo "mode=kit" >> "$GITHUB_OUTPUT"
           node packages/vue/scripts/check-engine.mjs --update "$UP"
           GEN=ok
           node packages/vue/scripts/generate-layer-core.mjs > /tmp/gen.txt 2>&1 || GEN=failed
           echo "gen=$GEN" >> "$GITHUB_OUTPUT"
           git add -A packages/vue
-          git commit -m "Vue port: refresh engine hashes and GlassLayer core for upstream ${UP:0:7}" || true
+          git commit -m "Vue port: refresh engine hashes and generated cores for upstream ${UP:0:7}" || true
           cd packages
           CHECK=passed
           (npm ci && npm run ci) > /tmp/ci.txt 2>&1 || CHECK=failed
@@ -85,15 +101,19 @@ jobs:
         if: steps.look.outputs.changed == 'yes' && steps.dup.outputs.exists != 'yes'
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
           UP=${{ steps.look.outputs.up }}
-          git push origin "${{ steps.dup.outputs.branch }}"
+          BR="${{ steps.dup.outputs.branch }}"
+          if [ "${{ steps.dup.outputs.branch_exists }}" != "yes" ]; then
+            git push origin "$BR"
+          fi
           {
             echo "Upstream [bilalgursen/liquid-glass@${UP:0:7}](https://github.com/bilalgursen/liquid-glass/commit/$UP) changed files the Vue port depends on."
             echo
-            echo "- Mode: **${{ steps.build.outputs.mode }}** (engine-only means the full merge conflicted; merge the rest by hand if wanted)"
-            echo "- GlassLayer core regeneration: **${{ steps.build.outputs.gen }}**"
-            echo "- Port checks (\`npm run ci\` in packages/): **${{ steps.build.outputs.check }}**"
+            echo "- Mode: **${{ steps.build.outputs.mode || 'existing-branch' }}** (kit files copied from upstream; Vue wrappers that need a hand port are listed below)"
+            echo "- GlassLayer core regeneration: **${{ steps.build.outputs.gen || 'skipped' }}**"
+            echo "- Port checks (\`npm run ci\` in packages/): **${{ steps.build.outputs.check || 'skipped' }}**"
             echo
             echo "### Engine files (taken byte-for-byte)"
             if [ -s /tmp/engine.txt ]; then sed 's/^/- `/; s/$/`/' /tmp/engine.txt; else echo "- none"; fi
@@ -101,10 +121,12 @@ jobs:
             echo "### React wrappers changed: check their Vue ports (see engine-files.json \`wrappers\`)"
             if [ -s /tmp/wrappers.txt ]; then sed 's/^/- `/; s/$/`/' /tmp/wrappers.txt; else echo "- none"; fi
             if [ -s /tmp/added.txt ]; then echo; echo "### New upstream kit files (not ported yet)"; sed 's/^/- `/; s/$/`/' /tmp/added.txt; fi
-            echo
-            echo "<details><summary>Check output (last 40 lines)</summary>"
-            echo; echo '```'; cat /tmp/ci-tail.txt; echo '```'; echo "</details>"
+            if [ -f /tmp/ci-tail.txt ]; then
+              echo
+              echo "<details><summary>Check output (last 40 lines)</summary>"
+              echo; echo '```'; cat /tmp/ci-tail.txt; echo '```'; echo "</details>"
+            fi
             echo
             echo "_Opened by the weekly upstream-sync workflow. PRs opened with the workflow token do not trigger other workflows; the checks above ran in this job._"
           } > /tmp/body.md
-          gh pr create --base main --head "${{ steps.dup.outputs.branch }}" --title "Upstream sync: engine changes from bilalgursen/liquid-glass@${UP:0:7}" --body-file /tmp/body.md
+          gh pr create --repo "$GH_REPO" --base main --head "$BR" --title "Upstream sync: engine changes from bilalgursen/liquid-glass@${UP:0:7}" --body-file /tmp/body.md

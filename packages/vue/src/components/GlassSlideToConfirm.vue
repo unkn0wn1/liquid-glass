@@ -147,6 +147,11 @@ function onPointerDown(event: PointerEvent) {
 
 function onPointerMove(event: PointerEvent) {
   if (!dragging.value) return
+  if (props.disabled) {
+    dragging.value = false
+    springHome()
+    return
+  }
   setX(x.value + event.movementX)
   samples.push({ t: event.timeStamp, x: x.value })
   while (samples.length && event.timeStamp - samples[0]!.t > FLICK.window) samples.shift()
@@ -163,6 +168,10 @@ function velocity() {
 function onPointerUp() {
   if (!dragging.value) return
   dragging.value = false
+  if (props.disabled) {
+    springHome()
+    return
+  }
   maybeConfirm(true, velocity())
 }
 
@@ -196,6 +205,19 @@ function onKeyUp(event: KeyboardEvent) {
     maybeConfirm(true, 0)
   }
 }
+
+watch(
+  () => props.disabled,
+  (off) => {
+    if (!off) return
+    dragging.value = false
+    if (holdRaf) {
+      cancelAnimationFrame(holdRaf)
+      holdRaf = 0
+    }
+    if (state.value === 'idle') springHome()
+  },
+)
 
 onMounted(() => {
   measure()
