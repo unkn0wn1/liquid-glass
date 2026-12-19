@@ -180,6 +180,7 @@ function run(button: HTMLButtonElement) {
   // Vue 3.5 has no flushSync (React's API). land() and the caller's change run now, then we
   // wait a tick so the new page is in the DOM when this returns — what the view transition needs.
   const change = async () => {
+    if (!current()) return
     const turned = (land(), turn.change?.())
     await turned
     await nextTick()
@@ -191,7 +192,9 @@ function run(button: HTMLButtonElement) {
     const from = sweepFrom(button, turn.from)
     // Clear glass shows the page, so the ring crosses it as it crosses the page.
     if (props.material === 'clear') from.under = null
-    if (sweepPage({ ...from, colors: turn.colors, look: turn.look, tune: turn.tune, work, change })) work.catch(fail)
+    // GlassActionSweep still accepts `look` so existing callers keep compiling. sweepPage
+    // draws the wave, and the band only where there is no WebGL2.
+    if (sweepPage({ ...from, colors: turn.colors, tune: turn.tune, work, change })) work.catch(fail)
     else work.then(change, fail)
   })
 }

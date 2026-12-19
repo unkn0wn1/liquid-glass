@@ -14,6 +14,8 @@ const props = withDefaults(
     /** The selected value (any change slides the lens). `null` = nothing selected. */
     value: string | number | null
     disabled?: boolean
+    /** Drag axis. Omit to follow `aria-orientation` / `data-orientation` on the container, or the options' layout. */
+    orientation?: 'horizontal' | 'vertical'
   }>(),
   { disabled: false },
 )
@@ -23,7 +25,7 @@ const syncRef = { current: null as ((slide: boolean) => void) | null }
 let teardown: (() => void) | undefined
 const mount = () => {
   teardown?.()
-  teardown = mountGlassLens({ canvasRef: { current: canvas.value }, disabled: props.disabled, syncRef })
+  teardown = mountGlassLens({ canvasRef: { current: canvas.value }, disabled: props.disabled, orientation: props.orientation, syncRef })
 }
 onMounted(() => {
   ensureGlassStyles()
@@ -32,7 +34,7 @@ onMounted(() => {
   syncRef.current?.(true)
 })
 onBeforeUnmount(() => teardown?.())
-watch(() => props.disabled, mount)
+watch(() => [props.disabled, props.orientation] as const, mount)
 // After the DOM has the new selection's highlight (React runs its effect after commit).
 watch(
   () => props.value,

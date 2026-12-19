@@ -29,11 +29,14 @@ const ride = ["--glass-ride-x", "--glass-ride-y", "--glass-zoom", "--glass-clip"
 const popupLit = /const CSS = `([\s\S]*?)`\n/.exec(popupSrc)
 if (!popupLit) throw new Error('POPUP CSS not found')
 const letter = { duration: 0.4, gap: 0.01, blur: 10 }
+const lastStaggered = /const LAST_STAGGERED_PLACE = (\d+)/.exec(popupSrc)
+if (!lastStaggered) throw new Error('LAST_STAGGERED_PLACE not found')
 let popup = popupLit[1].replace('${TEMPO_CSS}', pick(tempo, 'TEMPO_CSS'))
 popup = popup.replace(/\$\{\[\.\.\.RIDE[\s\S]*?join\('(?:\\n|\n)'\)\}/, ride)
 popup = popup.replaceAll('${LETTER.duration}', String(letter.duration))
 popup = popup.replaceAll('${LETTER.gap}', String(letter.gap))
 popup = popup.replaceAll('${LETTER.blur}', String(letter.blur))
+popup = popup.replaceAll('${LAST_STAGGERED_PLACE}', lastStaggered[1])
 if (popup.includes('${')) throw new Error(`POPUP_CSS has an unresolved interpolation: ${popup.slice(popup.indexOf('${'), popup.indexOf('${') + 80)}`)
 const css = `/* @techglint/liquid-glass-vue — Liquid Glass UI by Bilal Abdullah Gürşen, MIT. */\n:root{--liquid-glass-css:1}\n${glass}\n${popup}\n${readFileSync(tmp, 'utf8')}`
 writeFileSync(resolve(dist, 'style.css'), css)

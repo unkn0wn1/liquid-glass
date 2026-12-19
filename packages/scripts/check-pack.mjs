@@ -30,6 +30,10 @@ for (const d of dirs) {
   const want = [...targets(pkg.exports), pkg.main, pkg.module, pkg.types].filter(Boolean).map((p) => p.replace(/^\.\//, ''))
   for (const t of new Set(want)) if (!files.has(t)) fail(`${t} (named in package.json) is not in the tarball`)
   if (!/Gürşen/.test(readFileSync(join(cwd, 'LICENSE'), 'utf8'))) fail('LICENSE lacks the upstream copyright line')
+  if (d === 'vue') {
+    const css = readFileSync(join(cwd, 'dist/style.css'), 'utf8')
+    if (!css.startsWith('/* @techglint/liquid-glass-vue')) fail('dist/style.css banner is not @techglint/liquid-glass-vue')
+  }
 }
 if (failed) process.exit(1)
 console.log('\npack check passed')

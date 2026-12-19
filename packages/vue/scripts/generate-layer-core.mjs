@@ -129,7 +129,7 @@ ${body}
 
 {
   const file = 'glass-lens.tsx'
-  let { head, body } = lift(file, 'GlassLens', ['disabled'])
+  let { head, body } = lift(file, 'GlassLens', ['disabled', 'orientation'])
   head = head.replace(/^import \{ GlassStyles \} from '\.\/glass-layer'\n/m, '')
   if (head.includes("from './glass-layer'")) fail(file, 'unexpected glass-layer import')
   targets.push({
@@ -140,13 +140,14 @@ ${body}
 export type GlassLensMount = {
   canvasRef: { current: HTMLCanvasElement | null }
   disabled: boolean
+  orientation?: 'horizontal' | 'vertical'
   /** Set by the mount: call it after the selection changed (\`true\`: slide there). */
   syncRef: { current: ((slide: boolean) => void) | null }
 }
 
 /** The body of upstream GlassLens's first effect: mounts the lens, returns its teardown. */
 export function mountGlassLens(m: GlassLensMount): (() => void) | undefined {
-  const { canvasRef, disabled, syncRef } = m
+  const { canvasRef, disabled, orientation, syncRef } = m
 ${body}
 }
 `,

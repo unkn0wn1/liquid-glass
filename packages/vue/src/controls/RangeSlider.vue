@@ -8,7 +8,7 @@ import { computed, useId, watch } from 'vue'
 
 import { useGlassCanvas } from '../core/useGlassCanvas'
 import { useElementSize, useSyncedState, type Theme } from '../core/shared'
-import { PRESS, drawTrack, pressedLens, saturate, sliderOptics, stepControlSpring as stepSpring, type ControlSpring as Spring } from '../core/upstream'
+import { PRESS, drawTrack, pressedLens, saturate, scaleOptics, sliderOptics, stepControlSpring as stepSpring, type ControlSpring as Spring } from '../core/upstream'
 import Icon from './Icon.vue'
 import type { IconName } from './icons'
 
@@ -31,6 +31,8 @@ const props = withDefaults(
     disabled?: boolean
     /** At rest: 1 (default) = a flat white pill, 0 = clear glass. Held, it is always clear glass. */
     restFrost?: number
+    /** Size of the lens while held: 1 (default) is the full lens, down to 0.57, where it is no taller than the thumb at rest. Its optics shrink with it. */
+    lensScale?: number
     refraction?: number
     dispersion?: number
     rimIntensity?: number
@@ -52,6 +54,7 @@ const props = withDefaults(
     showValue: true,
     disabled: false,
     restFrost: 1,
+    lensScale: 1,
     refraction: 37,
     dispersion: 0.12,
     rimIntensity: 0.55,
@@ -69,6 +72,8 @@ const TRACK = 32
 const LENS = { w: 245, h: 120 }
 const REST = { w: 132, h: 68 }
 const PRESS_LEAD = 22
+/** The smallest `lensScale`: a held lens as tall as the thumb at rest. Above 1 it would leave the canvas. */
+const MIN_LENS = REST.h / LENS.h
 const MARGIN = { x: 80, top: 80, bottom: 220 }
 const trackHeights = { sm: 8, md: 12, lg: 18, xl: 26 }
 
@@ -90,14 +95,25 @@ const iconSize = computed(() => Math.max(14, trackHeights[props.size] + 4))
 
 const sim = { value: { x: fraction.value, v: 0 } as Spring, press: { x: 0, v: 0 } as Spring, stretch: 0, pressed: false }
 let drag: { id: number; startX: number; startFraction: number; before: number; moved: boolean } | null = null
-const optics = () => ({ ...sliderOptics, refraction: props.refraction, dispersion: props.dispersion, rimIntensity: props.rimIntensity, magnification: props.magnification })
+const lensScale = () => Math.min(1, Math.max(MIN_LENS, props.lensScale)) || 1
+const optics = () => {
+  const full = { ...sliderOptics, refraction: props.refraction, dispersion: props.dispersion, rimIntensity: props.rimIntensity, magnification: props.magnification }
+  const scale = lensScale()
+  // At 1 nothing is scaled: the lens and its optics are the ones the slider has always had.
+  return scale === 1 ? full : scaleOptics(full, scale)
+}
+const heldLens = () => {
+  const scale = lensScale()
+  return scale === 1 ? LENS : { w: LENS.w * scale, h: LENS.h * scale }
+}
 
 const glassCenter = () => {
   const s = sim
-  const lens = pressedLens(s.press.x, REST, LENS, props.restFrost, optics())
+  const scale = lensScale()
+  const lens = pressedLens(s.press.x, REST, heldLens(), props.restFrost, optics())
   const pc = saturate(s.press.x)
   const inset = lens.hx * (1 - 0.44 * pc)
-  return { lens, x: Math.min(length.value - inset, Math.max(inset, s.value.x * length.value - PRESS_LEAD * pc)) }
+  return { lens, x: Math.min(length.value - inset, Math.max(inset, s.value.x * length.value - PRESS_LEAD * scale * pc)) }
 }
 
 const { canvasRef, ready, invalidate } = useGlassCanvas(() => {
@@ -153,9 +169,13 @@ const { canvasRef, ready, invalidate } = useGlassCanvas(() => {
 })
 watch([current, areaW, () => ({ ...props })], invalidate)
 
+const snap = (raw: number) => {
+  const stepped = Math.round((raw - props.min) / props.step) * props.step + props.min
+  const decimals = (String(props.step).split('.')[1] || '').length
+  return Math.min(props.max, Math.max(props.min, Number(stepped.toFixed(decimals))))
+}
 const setFraction = (f: number) => {
-  const raw = props.min + saturate(f) * (props.max - props.min)
-  setCurrent(Math.min(props.max, Math.max(props.min, Math.round(raw / props.step) * props.step)))
+  setCurrent(snap(props.min + saturate(f) * (props.max - props.min)))
 }
 const localX = (e: PointerEvent) => e.clientX - (e.currentTarget as HTMLElement).getBoundingClientRect().left
 
@@ -201,7 +221,7 @@ function onKeydown(e: KeyboardEvent) {
   e.preventDefault()
   const large = (props.max - props.min) / 10
   const next = current.value + (e.key === 'PageUp' ? large : -large)
-  setCurrent(Math.min(props.max, Math.max(props.min, Math.round(next / props.step) * props.step)))
+  setCurrent(snap(next))
 }
 </script>
 
@@ -209,7 +229,7 @@ function onKeydown(e: KeyboardEvent) {
   <div :data-theme="theme" class="flex w-full max-w-md flex-col gap-2" :class="disabled ? 'opacity-40' : ''">
     <div v-if="label || showValue" class="flex items-center justify-between px-1 text-[13px] font-medium">
       <label :for="id" class="text-neutral-900 dark:text-white">{{ label }}</label>
-      <span v-if="showValue" class="text-neutral-500 tabular-nums" aria-hidden="true">{{ Math.round(current) }}</span>
+      <span v-if="showValue" class="text-neutral-500 tabular-nums" aria-hidden="true">{{ current }}</span>
     </div>
     <div class="flex items-center gap-4 text-neutral-500">
       <Icon v-if="startIcon !== 'none'" :name="startIcon" :size="iconSize" class="relative z-10" />

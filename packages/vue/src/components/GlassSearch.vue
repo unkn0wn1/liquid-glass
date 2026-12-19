@@ -194,12 +194,15 @@ watch(waitable, (ok) => {
 })
 const apart = computed(() => waitable.value && rested.value)
 
+let revision = 0
 const pickLayer = (next: string | null) => {
+  revision++
   layer.value = next
   emit('layerChange', next)
   props.onLayerChange?.(next)
 }
 const type = (next: string) => {
+  revision++
   query.value = next
   emit('queryChange', next)
   props.onQueryChange?.(next)
@@ -208,7 +211,10 @@ const type = (next: string) => {
 const act = async (row: Row) => {
   if (row.item.disabled) return
   emit('action', row.item, row.layer)
+  const selected = ++revision
   await props.onAction?.(row.item, row.layer)
+  // Keep a new query or layer if the user changed them while this action was finishing.
+  if (selected !== revision) return
   type('')
   pickLayer(null)
 }
