@@ -1,23 +1,23 @@
 {
   "upstream": "https://github.com/bilalgursen/liquid-glass",
-  "upstreamCommit": "eb79ea775ff7f099145a2731c4468dc756337fbf",
+  "upstreamCommit": "64e81488d06060c6e5d3a4625a25d8fcf31afc0b",
   "note": "Engine and shader files used byte-for-byte by the Vue port. 'wrappers' are the React files whose behaviour is ported by hand: an upstream change to one of them needs a look at its Vue port.",
   "files": [
     {
       "path": "src/components/liquid-glass/engine.ts",
-      "sha256": "59740922602553684212aded79fae149e0284843b67629c0f46af0b89c3686d1"
+      "sha256": "ae9654fe90a934a04585d55bc163e12a79a29ff71e3d38babd2f16fef228c1a2"
     },
     {
       "path": "src/components/liquid-glass/dom-snapshot.ts",
-      "sha256": "75ed63f359151153fd4e94258f3fb415180452d32b0ddb22adc629475f48b04a"
+      "sha256": "06d3fde2cf1e9450a0f80a1a8953b4a59b6e09b92e3d244d2d5ac90748d15292"
     },
     {
       "path": "src/components/liquid-glass/glass-gather.ts",
-      "sha256": "88124e11e2e1921835b6776e067a4558ddca9c19fc463c455edbe27d42baf5c1"
+      "sha256": "f16cfd864e2bc1bd76c2235b7251f8f4782f27dd5567692b113a08ec7aacbcd6"
     },
     {
       "path": "src/components/liquid-glass/glass-sweep.ts",
-      "sha256": "5d84860ff26ca212b1881b25d64f478de28dc1c99ea11a44c1f47efc327a2a7d"
+      "sha256": "b0ceba9a0d0008a458d707d4ff3bbc4d62cb6cc06b460a376f9610ed1c0176a5"
     },
     {
       "path": "src/components/liquid-glass/glass-wave-model.ts",
@@ -25,11 +25,11 @@
     },
     {
       "path": "src/components/liquid-glass/glass-wave-renderer.ts",
-      "sha256": "a9521f8658633bab086b5ea9c594db53d473e763ff88a92a27440afcb7c06974"
+      "sha256": "2d7e66e9b28153de88207b2025f0cdf20695613bb02c509ac9b72a10eab41fa6"
     },
     {
       "path": "src/components/liquid-glass/controls/glass/draw.ts",
-      "sha256": "3252e6996a439af0179579173fafc39cddfd588be8d803f188ad64fa4859ee69"
+      "sha256": "a2dda8280fbe9842120adfeb660a65a0e8e61909b314ed78c23637d43ff99d49"
     },
     {
       "path": "src/components/liquid-glass/controls/glass/physics.ts",
@@ -41,7 +41,7 @@
     },
     {
       "path": "src/components/liquid-glass/controls/glass/runtime.ts",
-      "sha256": "0517c1c8b9eb28d8d0a87bd345e4500f957ed098923a269559b01ca18ed803f1"
+      "sha256": "2096c60f9779277985fa278f64bd3abfbc9b746ae06446b7c92d4491cfab60cd"
     },
     {
       "path": "src/components/liquid-glass/controls/glass/tokens.ts",
